@@ -1,0 +1,434 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style></head><body><title>ملف إنجاز مقرر تكنو 3005</title><meta name="claude:viewport-fit-sides" content="cover"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&amp;family=Noto+Naskh+Arabic:wght@400;600&amp;display=swap"><style>
+/* Layout: sticky ten-part navigation + stacked numbered sections, echoing the course slide (navy/gold/teal) */
+:root{
+  --bg:#f6f7fb; --surface:#ffffff; --ink:#18233f; --muted:#5b6682; --line:#dfe3ee;
+  --navy:#1f2f55; --gold:#b8933a; --teal:#2f6b73; --tint:#eef2fb; --gold-soft:#faf3df;
+  --display:'Tajawal','Segoe UI',Tahoma,sans-serif; --body:'Noto Naskh Arabic','Tajawal',Tahoma,serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#10162a; --surface:#18203a; --ink:#eaeefb; --muted:#a3adc8; --line:#2b3558;
+  --navy:#8fa6e6; --gold:#e0b95a; --teal:#6cc0c9; --tint:#1d2748; --gold-soft:#2b2714; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#10162a; --surface:#18203a; --ink:#eaeefb; --muted:#a3adc8; --line:#2b3558;
+  --navy:#8fa6e6; --gold:#e0b95a; --teal:#6cc0c9; --tint:#1d2748; --gold-soft:#2b2714; color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:18px;line-height:1.9;margin:0;
+  padding-block:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--navy);z-index:30}
+.wrap{max-width:980px;margin:0 auto}
+h1,h2,h3,.tag,nav a,.btn{font-family:var(--display)}
+h1,h2,h3{text-wrap:balance;line-height:1.35;margin:0}
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--navy);margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));
+  padding-inline:max(16px,env(safe-area-inset-left,0px));}
+.topbar nav{display:flex;gap:6px;overflow-x:auto;padding:10px 0;max-width:980px;margin:0 auto;scrollbar-width:thin}
+.topbar a{flex:none;color:#fff;text-decoration:none;font-size:14px;font-weight:700;padding:4px 12px;border-radius:4px;opacity:.78;white-space:nowrap}
+.topbar a:hover,.topbar a.on{opacity:1;background:rgba(255,255,255,.16)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .topbar{background:#0b1020}:root:not([data-theme="light"]) body::before{background:#0b1020}}
+:root[data-theme="dark"] .topbar,:root[data-theme="dark"] body::before{background:#0b1020}
+.hero{background:var(--navy);color:#fff;margin-inline:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-top:0;
+  padding:calc(env(safe-area-inset-top,0px) + 44px) max(16px,env(safe-area-inset-left,0px)) 52px;border-bottom:6px solid var(--gold)}
+.hero .in{max-width:980px;margin:0 auto}
+.code{display:inline-block;font-family:var(--display);font-weight:800;background:var(--gold-soft);color:#3a2f0f;border:1px solid var(--gold);padding:2px 14px;border-radius:3px;letter-spacing:.04em;font-size:15px}
+.hero h1{font-size:clamp(30px,6vw,52px);margin:18px 0 8px;font-weight:800}
+.hero p{margin:0;color:#d3dbf3;max-width:60ch}
+.idgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:30px}
+.idgrid div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:10px 14px;border-radius:4px;min-width:0}
+.idgrid small{display:block;font-family:var(--display);color:#e7c97a;font-size:13px;letter-spacing:.03em}
+.idgrid b{font-family:var(--display);font-size:17px;font-weight:700;overflow-wrap:anywhere}
+section{padding:56px 0 8px;scroll-margin-top:60px}
+.head{display:flex;align-items:center;gap:16px;margin-bottom:8px}
+.num{flex:none;width:58px;height:58px;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:24px;border-radius:3px;background:var(--navy);color:#fff}
+.num.t{background:var(--teal);color:#fff}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .num{color:#10162a}}
+:root[data-theme="dark"] .num{color:#10162a}
+.head h2{font-size:clamp(22px,3.6vw,30px);font-weight:800}
+.sub{color:var(--muted);margin:0 0 22px;font-size:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px 24px;min-width:0}
+.card+.card{margin-top:16px}
+.card h3{font-size:19px;color:var(--navy);margin-bottom:8px;font-weight:700}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.grid2 .card+.card{margin-top:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:1px 10px;border-radius:3px;background:var(--tint);color:var(--navy);margin-inline-start:6px}
+.tag.g{background:var(--gold-soft);color:#6b5413}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tag.g{color:var(--gold)}}
+:root[data-theme="dark"] .tag.g{color:var(--gold)}
+.fill{border:1.5px dashed var(--gold);background:var(--gold-soft);padding:2px 8px;border-radius:3px}
+ol.steps{list-style:none;counter-reset:s;margin:10px 0 0;padding:0;display:grid;gap:10px}
+ol.steps li{counter-increment:s;display:flex;gap:12px;align-items:flex-start}
+ol.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--teal);color:#fff;font-family:var(--display);font-weight:700;font-size:14px;margin-top:4px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) ol.steps li::before{color:#10162a}}
+:root[data-theme="dark"] ol.steps li::before{color:#10162a}
+.toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:10px}
+.toc a{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);padding:12px 14px;border-radius:4px}
+.toc a:hover{border-color:var(--gold)}
+.toc .num{width:42px;height:42px;font-size:17px}
+.toc b{font-family:var(--display);display:block;line-height:1.4}
+.toc span{font-size:14px;color:var(--muted)}
+.drafts{display:grid;gap:10px;margin-top:12px}
+.drafts details{border:1px solid var(--line);border-radius:4px;background:var(--bg)}
+.drafts summary{cursor:pointer;padding:10px 14px;font-family:var(--display);font-weight:700;color:var(--navy)}
+.drafts p{margin:0;padding:0 14px 12px;color:var(--muted)}
+.btn{display:inline-block;margin-top:12px;background:var(--navy);color:#fff;text-decoration:none;padding:8px 18px;border-radius:3px;font-weight:700;font-size:15px}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .btn{color:#10162a}}
+:root[data-theme="dark"] .btn{color:#10162a}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:520px;font-size:16px}
+th,td{border:1px solid var(--line);padding:8px 12px;text-align:right;vertical-align:top}
+th{background:var(--tint);color:var(--navy);font-family:var(--display)}
+.pal{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.pal i{width:64px;height:40px;border-radius:3px;border:1px solid var(--line);display:block}
+svg{max-width:100%;height:auto;display:block}
+svg text{font-family:var(--display);fill:var(--ink)}
+footer{margin-top:64px;border-top:6px solid var(--gold);padding:22px 0 40px;color:var(--muted);font-family:var(--display);font-size:15px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+
+ul.files{list-style:none;margin:16px 0 0;padding:12px 0 0;border-top:1px dashed var(--line);display:grid;gap:10px}
+ul.files:empty{display:none}
+ul.files::before{content:"الملفات المرفقة";font-family:var(--display);font-weight:700;font-size:14px;color:var(--teal)}
+li.fl{display:flex;flex-wrap:wrap;align-items:center;gap:10px;min-width:0}
+li.fl a{font-family:var(--display);font-weight:700;color:var(--navy);overflow-wrap:anywhere}
+li.fl img{max-width:min(100%,360px);border:1px solid var(--line);border-radius:3px;display:block}
+li.fl video{max-width:min(100%,420px);border-radius:3px;display:block}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:var(--surface);border-top:3px solid var(--gold);
+  padding-top:10px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));font-family:var(--display);font-size:14px}
+.abtn{font-family:var(--display);font-size:14px;font-weight:700;cursor:pointer;background:var(--tint);color:var(--navy);border:1px solid var(--line);border-radius:3px;padding:6px 14px;display:inline-block}
+.abtn.main{background:var(--navy);color:#fff;border-color:var(--navy)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .abtn.main{color:#10162a}}
+:root[data-theme="dark"] .abtn.main{color:#10162a}
+.abtn input[type=file]{display:none}
+.abtn:disabled{opacity:.5;cursor:default}
+.st{color:var(--muted);flex:1 1 220px;min-width:0}
+.st.bad{color:#b3261e}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .st.bad{color:#ff8a80}}
+:root[data-theme="dark"] .st.bad{color:#ff8a80}
+.attach{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.lin{font-family:var(--display);font-size:14px;padding:5px 10px;border:1px solid var(--line);border-radius:3px;background:var(--bg);color:var(--ink);min-width:0;flex:1 1 140px}
+.rm{font-family:var(--display);font-size:12px;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:3px;padding:2px 10px}
+body.can-edit{padding-bottom:84px}
+body.editing [contenteditable]{outline:1px dashed var(--teal);outline-offset:3px;border-radius:2px}
+body.editing [contenteditable]:focus{outline:2px solid var(--gold)}
+
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+.acts .card+.card{margin-top:0}
+.acts .atitle{font-family:var(--display);font-weight:700;font-size:17px;line-height:1.6;margin:0 0 10px;color:var(--ink)}
+.acts .atitle.fill{display:inline-block}
+.acts .goal{font-size:16px;line-height:1.9;margin:0 0 14px;color:var(--muted)}
+.acts .goal b{font-family:var(--display);color:var(--navy)}
+.acts h4{font-family:var(--display);font-size:16px;font-weight:700;color:var(--teal);margin:0 0 4px}
+.acts ol.steps{margin-top:6px;gap:8px}
+.acts ol.steps li{font-size:16px;line-height:1.8;align-items:flex-start}
+</style>
+
+
+
+
+
+
+
+<header class="hero">
+  <div class="in">
+    <span class="code">SQU | تكنو 3005</span>
+    <h1>ملف إنجاز المقرر الإلكتروني</h1>
+    <p>توثيق رحلتي في مقرر تكنو 3005: فلسفتي في التعلم والتعليم، والتكاليف والأنشطة بخطوات تنفيذها، وتأملاتي في اثر تكنولوجيا التعليم على العملية التعليمية.</p>
+    <div class="idgrid">
+      <div><small>الطالب المعلم</small><b>جنان محمد سالم آل عبدالسلام</b></div>
+      <div><small>الرقم الجامعي</small><b>143970</b></div>
+      <div><small>الجامعة</small><b>جامعة السلطان قابوس</b></div>
+      <div><small>الكلية</small><b>كلية التربية</b></div>
+      <div><small>المقرر</small><b>تكنو 3005</b></div>
+      <div><small>أستاذ المقرر</small><b>د.محمد عمار&nbsp;<br></b></div>
+      <div><small>الفصل الدراسي</small><b>خريف 2026</b></div>
+    </div>
+  </div>
+</header>
+
+<div class="topbar"><nav id="nav">
+  <a href="#s1" class="">الغلاف</a><a href="#s2" class="">الفهرس</a><a href="#s3" class="">فلسفتي</a><a href="#s4" class="">الأهداف</a><a href="#s5" class="">تكليف 1</a><a href="#s6" class="">تكليف 2</a><a href="#s7" class="">تكليف 3</a><a href="#s8" class="on">الأنشطة</a><a href="#s9" class="">التأملات</a>
+</nav></div>
+
+<main class="wrap">
+
+<section id="s1">
+  <div class="head"><div class="num">01</div><h2>صفحة الغلاف والبيانات التعريفية</h2></div>
+  <p class="sub">بيانات الجامعة والكلية والمقرر والطالب المعلم.</p>
+  <div class="card">
+    <div class="tbl"><table>
+      <tbody><tr><th>الجامعة</th><td>جامعة السلطان قابوس</td></tr>
+      <tr><th>الكلية</th><td>كلية التربية</td></tr>
+      <tr><th>المقرر</th><td>تكنو 3005</td></tr>
+      <tr><th>الطالب المعلم</th><td><span style="background-color: rgb(250, 243, 223);">جنان&nbsp;</span>· <span class="fill">[143970]</span></td></tr>
+      <tr><th>التخصص</th><td><span class="fill">[التربية الفنية]</span></td></tr>
+      <tr><th>أستاذ المقرر</th><td><span class="">د.محمد عمارة</span></td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="head"><div class="num">02</div><h2>الفهرس</h2></div>
+  <p class="sub">قائمة منظمة بالأقسام، وكل عنصر رابط ينقلك مباشرة إلى القسم.</p>
+  <div class="toc">
+    <a href="#s1"><div class="num">01</div><div><b>صفحة الغلاف والبيانات التعريفية</b><span>الجامعة والكلية والمقرر والطالب</span></div></a>
+    <a href="#s2"><div class="num">02</div><div><b>الفهرس</b><span>روابط تشعبية نشطة</span></div></a>
+    <a href="#s3"><div class="num">03</div><div><b>فلسفتي في التعلم والتعليم</b><span>رؤية تربوية أصيلة</span></div></a>
+    <a href="#s4"><div class="num">04</div><div><b>الهدف من الملف وأهداف المقرر</b><span>تأمل مترابط مع الأدلة</span></div></a>
+    <a href="#s5"><div class="num">05</div><div><b>التكليف رقم (1)</b><span>النسخة النهائية وخطوات التنفيذ</span></div></a>
+    <a href="#s6"><div class="num">06</div><div><b>التكليف رقم (2)</b><span>النسخة النهائية وخطوات التنفيذ</span></div></a>
+    <a href="#s7"><div class="num">07</div><div><b>التكليف رقم (3)</b><span>النسخة النهائية وخطوات التنفيذ</span></div></a>
+    <a href="#s8"><div class="num">08</div><div><b>المهام والأنشطة الأربعة</b><span>آلية التنفيذ والشواهد</span></div></a>
+    <a href="#s9"><div class="num">09</div><div><b>التأملات الذاتية</b><span>تأمل شامل وتأمل تحليلي</span></div></a>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="head"><div class="num">03</div><h2>فلسفتي في عمليتي التعلم والتعليم</h2></div>
+  <p class="sub"><br></p>
+  <div class="card">
+    <p>أؤمن بأن الطالب يمتلك قدرة فطرية على التعلم والاستكشاف، وأن دور المعلم لا يقتصر على نقل المعرفة إليه، بل يتمثل في تهيئة البيئة التي تساعده على اكتشافها وبنائها بنفسه. فالطالب ليس وعاءً فارغاً نملؤه بالمعلومات، وإنما يمتلك خبرات ومعارف سابقة ينطلق منها لفهم العالم من حوله. لذلك أرى أن التعلم الحقيقي يحدث عندما يكون الطالب مشاركاً نشطاً في تجربته التعليمية، يطرح الأسئلة، ويجرب، ويخطئ، ويعيد المحاولة، ويربط ما يتعلمه بحياته وخبراته.</p>
+    <p>ومن هذا المنطلق، أرى أن دور المعلم هو الميسّر والموجّه لعملية التعلم؛ فهو يصمم تجارب تعليمية تثير الفضول والتفكير، ويطرح أسئلة تفتح آفاقاً جديدة للاستكشاف بدلاً من تقديم جميع الإجابات. كما يحرص على توفير بيئة آمنة وداعمة يشعر فيها الطالب بالثقة في التعبير عن أفكاره، ولا يخشى ارتكاب الأخطاء، مع تقديم التوجيه والمساعدة عند الحاجة. وأؤمن كذلك بأن الدعم يجب أن يتناسب مع احتياجات كل طالب، وأن يتراجع تدريجياً كلما ازدادت قدرته على التعلم والعمل باستقلالية.</p>
+    <p>أما التقنية، فأراها وسيلة يمكن أن توسّع فرص التعلم وتجعله أكثر تفاعلاً ومرونة، من خلال إتاحة مصادر متنوعة للمعرفة، وتسهيل البحث والتجريب والتعاون. لكنني لا أؤمن باستخدامها لمجرد مواكبة التطور، بل أحرص على توظيفها عندما تضيف قيمة حقيقية للتجربة التعليمية، وتساعد الطالب على الفهم والإبداع والمشاركة.</p>
+    <p>وأؤمن بأن التعلم عملية مستمرة لا تنتهي بانتهاء الدرس، وأن المعلم نفسه متعلم يحتاج إلى التأمل في ممارساته وتطويرها باستمرار. لذلك أحرص على متابعة تقدم الطلاب من خلال الملاحظة والحوار والتقويم المستمر، ليس للحكم على قدراتهم فحسب، بل لفهم احتياجاتهم وتحديد ما يمكن تطويره في تجربتهم التعليمية. وفي النهاية، أطمح إلى أن أكون معلمة تساعد طلابها على أن يصبحوا متعلمين مستقلين، يمتلكون الثقة والفضول والقدرة على التفكير النقدي، ويشعرون بأنهم أصحاب دور ومسؤولية في رحلة تعلمهم.</p>
+  </div>
+</section>
+
+<section id="s4">
+  <div class="head"><div class="num">04</div><h2>الهدف من الملف وأهداف المقرر</h2></div>
+  <p class="sub">ربط أهداف المقرر الخمسة بالشواهد والتكاليف الأساسية والأنشطة في ملف الإنجاز.</p>
+  <div class="card">
+    <p><br></p>
+    <div class="tbl"><table>
+      <tbody><tr><th>أهداف المقرر المعتمدة (Course Objectives)</th><th>التكاليف الأساسية والأنشطة الدالة على تحققها في الملف</th></tr>
+      <tr><td>1. يعرف مفهوم تكنولوجيا التعليم والمفاهيم المرتبطة بدمج التكنولوجيا في التدريس والتعلم.</td><td>نماذج التصميم التعليمي (TPACK – ASSURE – ADDIE) + أنشطة الذكاء الاصطناعي والثورة الصناعية الرابعة.</td></tr>
+      <tr><td>2. يصنف ويصمم وسائط تعليمية مناسبة لطرق تدريس متنوعة ومواقف تعليمية في ضوء أسس تصميم وإنتاج الوسائط التعليمية.</td><td>تصميم وإنتاج عرض تفاعلي تعليمي (فيديو تعليمي / إنفوجرافيك) + مسودات التطوير.</td></tr>
+      <tr><td>3. يلم بالمعارف الأساسية المتصلة بالجوانب الاجتماعية والأخلاقية والقانونية والإنسانية لاستخدام التكنولوجيا في التعليم.</td><td>المناقشات الجماعية والعمل في مجموعات حول المواطنة الرقمية وحقوق الملكية الفكرية (الأنشطة 1–4).</td></tr>
+      <tr><td>4. يوظف مجموعة متنوعة من الوسائل التعليمية ومصادر التعلم الرقمية والتقنيات الناشئة في التدريس والتعلم.</td><td>تصميم صف افتراضي (Google Classroom) وأدوات تقويم رقمية وتفاعلية.</td></tr>
+      <tr><td>5. يطور محتوى رقميا تعليميا متنوعا.</td><td>بناء ملف الإنجاز الإلكتروني + إنتاج درس تعليمي تفاعلي وفق خطوات (ADDIE).</td></tr>
+    </tbody></table></div>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="head"><div class="num t">05</div><h2>&nbsp;التكليف رقم (1)تصميم درس تفاعلي</h2></div>
+  <p class="sub"><br></p>
+  <div class="grid2">
+    <div class="card"><h3>النسخة النهائية <span class="tag g">نهائي</span></h3>
+      <p><span style="background-color: rgb(250, 243, 223);">درس تفاعلي عن اساسيات الرسم بقلم الرصاص&nbsp;</span></p>
+      <p>ملخص موجز لما أنتجته والمخرج التعلّمي الذي يخدمه.</p><ul class="files"><li class="fl"><a href="https://docs.google.com/presentation/d/1kZiqhC6ivm957pOErZNBxZ3u5SkoLX5C/edit?usp=drivesdk&amp;ouid=110110891750978042503&amp;rtpof=true&amp;sd=true" target="_blank" rel="noopener noreferrer">https://docs.google.com/presentation/d/1kZiqhC6ivm957pOErZNBxZ3u5SkoLX5C/edit?usp=drivesdk&amp;ouid=110110891750978042503&amp;rtpof=true&amp;sd=true</a></li></ul></div>
+    <div class="card"><h3>بطاقة الخطوات</h3>
+      <ol class="steps"><li>تحديد الأهداف التعليمية&nbsp;</li><li>البحث وجمع المعلومات&nbsp;</li><li>تنظيم وترتيب المحتوى</li><li>تصميم الدرس&nbsp;</li><li>إعداد التقويم والتغذية الراجعة&nbsp;</li></ol></div>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="head"><div class="num t">06</div><h2>التكليف رقم (2)تصميم فيديو تعليمي</h2></div>
+  <p class="sub">.</p>
+  <div class="grid2">
+    <div class="card"><h3>النسخة النهائية <span class="tag g">نهائي</span></h3>
+      <p><span class="">فيديو تعليمي عن الالوان المائية</span></p>
+      <p>ملخص موجز لما أنتجته والمخرج التعلّمي الذي يخدمه.</p><ul class="files"><li class="fl"><a href="https://drive.google.com/file/d/1LSU-Hishcx2I_zB_qVplwkP1uOoIi6V9/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1LSU-Hishcx2I_zB_qVplwkP1uOoIi6V9/view?usp=drivesdk</a></li></ul></div>
+    <div class="card"><h3>بطاقة الخطوات</h3>
+      <ol class="steps"><li>تحديد الأهداف التعليمية.</li><li>البحث وجمع المعلومات.</li><li>إعداد وتنظيم المحتوى.</li><li>إنشاء الوسائط التعليمية.</li><li>المونتاج والتعليق الصوتي</li></ol></div>
+  </div>
+</section>
+
+<section id="s7">
+  <div class="head"><div class="num t">07</div><h2>التكليف رقم (3)ملف الإنجاز</h2></div>
+  <p class="sub"><br></p>
+  <div class="grid2">
+    <div class="card"><h3>النسخة النهائية <span class="tag g">نهائي</span></h3>
+      <p><span class="">عنوان التكليف ملف الإنجاز لمقرر التكنولوجيا من اجل التعليم</span></p>
+      <p>هو ملف الإنجاز المعروض حاليا</p></div>
+    <div class="card"><h3>بطاقة الخطوات</h3>
+      <ol class="steps"><li>.<span style="color: rgb(13, 13, 13); font-family: &quot;Times New Roman&quot;; font-size: 17px; text-align: right; -webkit-text-stroke-color: rgb(13, 13, 13); -webkit-text-size-adjust: 100%;">تحديد هدف الموقع وتنظيم أقسام ملف الإنجاز ومحتوياته.</span><div><br></div></li><li><p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; color: rgb(13, 13, 13); -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(13, 13, 13);"><span style="vertical-align: 1.5px; font-kerning: none;">اختيار منصة مناسبة لإنشاء الموقع وتصميم هيكله الأساسي.</span></p><div><span style="vertical-align: 1.5px; font-kerning: none;"><br></span></div></li><li><p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; color: rgb(13, 13, 13); -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(13, 13, 13);"><span style="vertical-align: 1.5px; font-kerning: none;">جمع الأعمال والأنشطة والتطبيقات المنجزة خلال المقرر</span></p><div><span style="vertical-align: 1.5px; font-kerning: none;"><br></span></div></li><li><p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; color: rgb(13, 13, 13); -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(13, 13, 13);"><span style="vertical-align: 1.5px; font-kerning: none;">إدراج المحتوى وتنظيمه بصريًا باستخدام النصوص والصور والروابط</span></p><div><span style="vertical-align: 1.5px; font-kerning: none;"><br></span></div></li><li><p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; color: rgb(13, 13, 13); -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(13, 13, 13);"><span style="vertical-align: 1.5px; font-kerning: none;">مراجعة الموقع والتأكد من سهولة التصفح واكتمال المحتوى، ثم نشره ومشاركة رابط</span></p><div><span style="vertical-align: 1.5px; font-kerning: none;"><br></span></div></li></ol></div>
+  </div>
+</section>
+
+<section id="s8">
+  <div class="head"><div class="num t">08</div><h2>والأنشطة</h2></div>
+  <p class="sub">توثيق الأنشطة الأربعة وخطوات تنفيذها وشواهدها.</p>
+  <div class="acts">
+    <div class="card"><h3>النشاط 1 <span class="tag">شاهد</span></h3><p class="atitle">تطبيق درس تعليمي على نموذج ADDIE</p><p class="goal"><b>الهدف من النشاط:</b> اكتساب مهارة تطبيق مراحل نموذج ADDIE عمليًا في إعداد وتصميم درس تعليمي متكامل.</p><h4>خطوات التنفيذ</h4><ol class="steps"><li>تحديد موضوع الدرس وتحليل احتياجات المتعلمين، وصياغة الأهداف التعليمية.</li><li>تصميم محتوى الدرس واختيار الاستراتيجيات والأنشطة والوسائل التعليمية المناسبة.</li><li>إنتاج الدرس التعليمي وتطبيقه، ثم تقويمه وإجراء التعديلات اللازمة لتحسينه.</li></ol><ul class="files"><li class="fl"><a href="https://drive.google.com/file/d/1I4ymrHkI8IEuux1t2zgP6dtkYvqnj-L2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1I4ymrHkI8IEuux1t2zgP6dtkYvqnj-L2/view?usp=drivesdk</a></li></ul></div>
+    <div class="card"><h3>النشاط 2 <span class="tag">شاهد</span></h3><p class="atitle">تطبيق عملي لنموذج TPACK</p><p class="goal"><b>الهدف من النشاط:</b> تنمية القدرة على توظيف المعرفة التكنولوجية والتربوية والمحتوى التعليمي بشكل مت</p><h4>خطوات التنفيذ</h4><ol class="steps"><li>تحديد موضوع الدرس والأهداف التعليمية والمحتوى المراد تقديمه.</li><li>اختيار الاستراتيجيات والأساليب التربوية والتقنيات الرقمية المناسبة للدرس.</li><li>دمج المحتوى مع التقنيات والاستراتيجيات المختارة لإنتاج درس تعليمي تفاعل</li></ol><ul class="files"><li class="fl"><a href="https://drive.google.com/file/d/1YNFRh3pF758j_56sZ2iIL5Les26U2vm2/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">https://drive.google.com/file/d/1YNFRh3pF758j_56sZ2iIL5Les26U2vm2/view?usp=drivesdk</a></li></ul></div>
+    <div class="card"><h3>النشاط 3 <span class="tag">شاهد</span></h3><p class="atitle fill">[اسم النشاط]</p><p class="goal"><b>الهدف من النشاط:</b> اكتساب مهارة توظيف نموذج آشور (ASSURE) في التخطيط وتنفيذ درس للتر</p><h4>خطوات التنفيذ</h4><ol class="steps"><li>تحليل خصائص المتعلمين وتحديد أهداف الدرس والوسائل التعليمية المناسبة.</li><li>اختيار الوسائل والتقنيات التعليمية وتجهيزها، ثم توظيفها في تقديم الدرس وإشراك المتعلمين في الأنشطة.</li><li>تقويم تعلم المتعلمين وفاعلية الدرس، وإجراء التعديلات اللازمة لتحسينه.</li></ol><ul class="files"><li class="fl"><a href="https://drive.google.com/file/d/1-C3W6aNje9saN39GkAoBzd4GUGyNMTZt/view?usp=drivesdk" target="_blank" rel="noopener noreferrer">شاهد النشاط 3 (Google Drive)</a></li></ul></div>
+    <div class="card"><h3>النشاط 4 <span class="tag">شاهد</span></h3><p class="atitle">تصميم أداة تقييم</p><p class="goal"><b>الهدف من النشاط:</b> اكتساب مهارة تصميم أدوات تقييم تفاعلية باستخدام Canva لقياس مدى تحقق الأهداف التعليمية وتقييم تعلم الطلبة.</p><h4>خطوات التنفيذ</h4><ol class="steps"><li>تحديد الأهداف التعليمية واختيار أداة التقييم المناسبة.</li><li>تصميم أداة تقييم تفاعلية باستخدام Canva، وتنظيم الأسئلة والأنشطة.</li><li>مراجعة الأداة وتجربتها للتأكد من وضوحها وملاءمتها لتقييم تعلم الطلبة.</li></ol><ul class="files"><li class="fl"><a href="https://canva.link/zasyr10b8mxjai3" target="_blank" rel="noopener noreferrer">أداة التقييم على Canva</a></li></ul></div>
+  </div>
+</section>
+
+<section id="s9">
+  <div class="head"><div class="num t">09</div><h2>التأملات الذاتية</h2></div>
+  <p class="sub">تأمل شامل للمقرر، وتأمل تحليلي للتكاليف والأنشطة.</p>
+  <div class="card"><h3>التأمل الأول: شامل للمقرر</h3>
+    <p></p><p dir="rtl" style="margin: 0px 0px 12px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(0, 0, 0);"><span style="font-kerning: none;">بدأت دراسة مقرر تكنولوجيا من أجل التعليم ولدي اعتقاد بأن توظيف التكنولوجيا في التعليم يقتصر بشكل على استخدام العروض التقديمية والفيديوهات والوسائل الرقمية لتسهيل شرح المحتوى. لكن مع تقدم المقرر وتنفيذ الأنشطة والتكليفات، بدأت تتغير نظرتي إلى دور التكنولوجيا في العملية التعليمية، وأصبحت أرى أنها ليست وسيلة لعرض المعلومات وحسب &nbsp;بل أداة يمكن من خلالها تصميم خبرات تعليمية متكاملة تراعي احتياجات المتعلمين وتدعم مشاركتهم وتفاعلهم.</span></p>
+<p dir="rtl" style="margin: 0px 0px 12px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(0, 0, 0);"><span style="font-kerning: none;">من أهم المعارف التي اكتسبتها خلال المقرر التعرف على نماذج التصميم التعليمي، مثل نموذج ADDIE ونموذج TPACK ونموذج ASSURE. ساعدتني هذه النماذج على فهم أن تصميم الدرس التعليمي يحتاج إلى تخطيط يبدأ بتحليل احتياجات المتعلمين وتحديد الأهداف، ثم اختيار المحتوى والاستراتيجيات والوسائل المناسبة، وصولًا إلى التنفيذ والتقويم. كما أدركت أهمية تحقيق التوازن بين المحتوى التعليمي والأساليب التربوية والتكنولوجيا المستخدمة، بحيث تكون التقنية مرتبطة بهدف الدرس وليست مجرد إضافة شكلية.</span></p>
+<p dir="rtl" style="margin: 0px 0px 12px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(0, 0, 0);"><span style="font-kerning: none;">ومن التطبيقات التي ساعدتني على فهم ذلك تصميم الفيديو التعليمي، حيث عملت على تنظيم المعلومات واختيار العناصر البصرية المناسبة، وإضافة التسجيل الصوتي والحركة لتقديم المحتوى بطريقة أكثر وضوحًا وجاذبية. كما تعرفت على أهمية أدوات التقييم التفاعلية في قياس فهم المتعلمين وتقديم تغذية راجعة تساعدهم على معرفة مستوى تقدمهم. كذلك أسهم إعداد موقع إلكتروني لملف الإنجاز في تطوير قدرتي على تنظيم الأعمال التعليمية وعرضها بصورة رقمية مترابطة.</span></p>
+<p dir="rtl" style="margin: 0px 0px 12px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(0, 0, 0);"><span style="font-kerning: none;">لم يكن التعلم خاليًا من التحديات؛ فقد واجهت صعوبة في بعض الأحيان في تحديد الأداة المناسبة للمهمة التعليمية، وتحقيق التوازن بين جودة التصميم ووضوح المحتوى. كما أن امتلاك المهارة التقنية وحده لا يضمن نجاح النشاط التعليمي، بل يتطلب ذلك فهمًا لطبيعة المتعلمين وكيفية توظيف الأداة بما يخدم تعلمهم. وأدركت أيضًا أن كثرة الوسائل والمؤثرات الرقمية قد تشتت انتباه المتعلم إذا لم تكن موظفة بصورة مدروسة.</span></p>
+<p dir="rtl" style="margin: 0px 0px 12px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: &quot;Times New Roman&quot;; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; -webkit-text-stroke-width: 0px; -webkit-text-stroke-color: rgb(0, 0, 0);"><span style="font-kerning: none;">أرى أن أهم ما خرجت به من هذا المقرر هو تغير طريقة تفكيري عند إعداد الدروس؛ فلم أعد أبدأ باختيار الأداة أو البرنامج، بل بتحديد ما أريد أن يتعلمه الطالب،اي تحديد الهدف بشكل صحيح &nbsp;ثم البحث عن الطريقة الأنسب لتحقيق ذلك. وفي المستقبل، أطمح إلى توظيف هذه المعارف في تدريس التربية الفنية من خلال تصميم تجارب تعليمية تجمع بين الممارسة الفنية والتفاعل الرقمي، مع الاستمرار في تطوير مهاراتي في إنتاج المحتوى التعليمي والتقويم الرقمي. كما أطمح إلى توظيف التكنولوجيا بطريقة تحافظ على مساحة التجريب والتعبير الشخصي والإبداع لدى المتعلم، بدلًا من أن تتحول إلى وسيلة تحد من حريته الفنية.</span></p><div><span style="font-kerning: none;"><br></span></div><p></p></div>
+  <div class="card"><h3>التأمل الثاني: تحليلي للتكاليف والأنشطة</h3>
+    <p></p><p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: system-ui; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal;">من خلال تنفيذ التكليفات والأنشطة العملية في مقرر تكنولوجيا من أجل التعليم، ألاحظ أن أدائي تطور تدريجيًا. في بداية المقرر كنت أركز بصورة أكبر على إنجاز العمل وإخراجه بصورة منظمة وجذابة، لكن مع استمرار التطبيق أصبحت أكثر اهتمامًا بالجانب التعليمي، ومدى ارتباط التصميم بالمحتوى والأهداف واحتياجات المتعلمين.</p>
+<p style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: Helvetica; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; min-height: 13.8px;"><br></p>
+<p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: system-ui; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal;">من نقاط القوة التي ظهرت في أدائي قدرتي على توظيف مهارات التصميم البصري والإبداع في إنتاج المواد التعليمية، والاستفادة من الأدوات الرقمية &nbsp;وبرامج الذكاء الاصطناعي في إعداد المحتوى وتنظيمه بصريًا. حيث تجاوز العمل جمع المعلومات، إلى تحديد المفاهيم الأساسية، واختيار الصور المناسبة، وتنظيم تسلسل المحتوى، وإضافة التعليق الصوتي والحركة. كما ساعدني تصميم أدوات التقييم التفاعلية على إدراك أن التقويم يمكن أن يكون جزءًا من تجربة التعلم، وليس مجرد خطوة تأتي بعد انتهاء الدرس.<span style="-webkit-text-size-adjust: 100%;">&nbsp;وطبقت كافه المعارف في التكاليف التي أنتجتها ففي الدرس التفاعلي تعلمت كيفيه انشاء درس ممتع وسهل يضمن تعلم الطالب بكل فعال وفي الفيديو التعليمي عرفت كيف لي ان أنشئ فيديو جذاب وقصير ويضمن انتباه الطالب طوال فتره عرضه كل هذه المعارف ستساعدني في تدريس التربيه الفنيه بكل سهل وسلس وممتع&nbsp;</span></p><div><span style="-webkit-text-size-adjust: 100%;"><br></span></div>
+<p style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: Helvetica; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; min-height: 13.8px;"><br></p>
+<p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: system-ui; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal;">في المقابل، اكتشفت أن من الجوانب التي أحتاج إلى تطويرها التركيز على الجانب التربوي بنفس مستوى اهتمامي بالجانب البصري والتصميمي. فقد يكون العمل جذابًا من الناحية الشكلية، لكنه لا يحقق الغرض التعليمي إذا لم تكن أهدافه واضحة أو لم تكن أنشطته مناسبة لمستوى المتعلمين. كما أن اختيار التقنية المناسبة يحتاج إلى تفكير وتخطيط مسبق، بدلًا من استخدام الأدوات المتاحة لمجرد معرفة طريقة استخدامها.</p>
+<p style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: Helvetica; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; min-height: 13.8px;"><br></p>
+<p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: system-ui; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal;">كان لمراجعة الأعمال والاستفادة من التغذية الراجعة دور في تحسين أدائي؛ إذ تعلمت أن العمل الأولي ليس بالضرورة صورته النهائية، وأن مراجعة المحتوى وإعادة تنظيمه وحذف العناصر غير الضرورية قد تجعله أكثر وضوحًا وفاعلية. وأصبحت أنظر إلى الملاحظات باعتبارها فرصة لاكتشاف جوانب الضعف وتطوير المنتج، بدلًا من التعامل معها على أنها مجرد تعديلات شكلية. كما أدركت أن التغذية الراجعة تكون أكثر فائدة عندما أستطيع فهم سبب الملاحظة وتحديد الطريقة المناسبة لمعالجتها.</p>
+<p style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: Helvetica; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; min-height: 13.8px;"><br></p>
+<p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: system-ui; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal;">لو أعدت تنفيذ هذه التكليفات، فسأخصص وقتًا أكبر للتخطيط المسبق وتجربة الأدوات قبل البدء بالإنتاج، وسأحرص على تقييم العمل من وجهة نظر المتعلم، وليس من وجهة نظر المصمم فقط. وسأعمل كذلك على تجربة الأنشطة والأدوات قبل تقديمها، للتأكد من وضوح التعليمات وسهولة استخدامها وتحقيقها للأهداف المحددة.</p>
+<p style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 12px; line-height: normal; font-family: Helvetica; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal; min-height: 13.8px;"><br></p>
+<p dir="rtl" style="margin: 0px; text-align: right; font-style: normal; font-variant-caps: normal; font-width: normal; font-size: 17px; line-height: normal; font-family: system-ui; font-size-adjust: none; font-kerning: auto; font-variant-alternates: normal; font-variant-ligatures: normal; font-variant-numeric: normal; font-variant-east-asian: normal; font-variant-position: normal; font-variant-emoji: normal; font-feature-settings: normal; font-optical-sizing: auto; font-variation-settings: normal;">بشكل عام، أرى أن تطور أدائي الحقيقي خلال هذه التكليفات يتمثل في انتقالي من مرحلة استخدام التكنولوجيا لإنجاز منتج تعليمي إلى مرحلة التفكير في القيمة التي يضيفها هذا المنتج لعملية التعلم. وأدركت أن جودة العمل التعليمي لا تقاس بمظهره فقط، بل بمدى فاعليته وقدرته على دعم تعلم الطالب. وهي مهارة أطمح إلى الاستمرار في تطويرها وتطبيقها في مجال التربية الفنية.</p><p></p></div>
+</section>
+
+<footer><span>ملف إنجاز مقرر تكنو 3005 · جامعة السلطان قابوس</span><span>خريف 2026</span></footer>
+</main>
+
+<script id="app">
+(function(){
+  /* ---- scroll spy for the top navigation ---- */
+  var links=[].slice.call(document.querySelectorAll('#nav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  function spy(){
+    var y=window.scrollY+120,cur=0;
+    secs.forEach(function(s,i){if(s&&s.offsetTop<=y)cur=i});
+    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var on=links[cur],n=document.getElementById('nav');
+    if(on&&n)n.scrollTo({left:on.offsetLeft-n.clientWidth/2+on.clientWidth/2,behavior:'auto'});
+  }
+  window.addEventListener('scroll',spy,{passive:true});spy();
+
+  /* ---- owner editing: runs only when this viewer may upload and publish ---- */
+  var RESET=':root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}';
+  var EDIT='h1,h2,h3,.sub,.hero p,.card p,.drafts p,td,th,ol.steps li,summary,.idgrid b,.idgrid small,.toc b,.toc span,footer span';
+  var TYPES={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',mp4:'video/mp4',webm:'video/webm',csv:'text/csv',md:'text/markdown',txt:'text/plain',json:'application/json'};
+  var assets=null,art=null,editing=false;
+
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function say(t,bad){var s=document.getElementById('st');if(s){s.textContent=t;s.className='edit-ui st'+(bad?' bad':'')}}
+
+  function filesList(card){
+    var ul=card.querySelector('ul.files');
+    if(!ul){ul=el('ul','files');card.appendChild(ul)}
+    return ul;
+  }
+  function addRm(li){
+    if(li.querySelector('.rm'))return;
+    var b=el('button','edit-ui rm','حذف');b.type='button';
+    b.addEventListener('click',function(){li.remove()});
+    li.appendChild(b);
+  }
+  function addFile(card,name,href,kind){
+    var li=el('li','fl');
+    if(kind==='image'){var im=document.createElement('img');im.src=href;im.alt=name;im.loading='lazy';li.appendChild(im)}
+    if(kind==='video'){var v=document.createElement('video');v.src=href;v.controls=true;v.preload='metadata';li.appendChild(v)}
+    var a=el('a',null,name);a.href=href;a.target='_blank';a.rel='noopener noreferrer';li.appendChild(a);
+    if(editing)addRm(li);
+    filesList(card).appendChild(li);
+  }
+
+  function mountAttach(card){
+    if(card.querySelector('.attach'))return;
+    var box=el('div','edit-ui attach');
+    var pick=el('label','abtn','إرفاق ملف');
+    var inp=document.createElement('input');inp.type='file';inp.multiple=true;
+    inp.accept='.pdf,.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.csv,.md,.txt,.json';
+    pick.appendChild(inp);
+    inp.addEventListener('change',async function(){
+      var fs=[].slice.call(inp.files);inp.value='';
+      for(var i=0;i<fs.length;i++){
+        var f=fs[i],ext=(f.name.split('.').pop()||'').toLowerCase(),type=TYPES[ext];
+        if(!type){say('الصيغة .'+ext+' غير مدعومة للرفع. حوّل الملف إلى PDF أو أضف رابطه من الخانة المجاورة.',true);continue}
+        try{
+          say('جارٍ رفع '+f.name+' ...');
+          var r=await assets.upload(f,{type:type});
+          var kind=type.indexOf('image/')===0?'image':(type.indexOf('video/')===0?'video':'file');
+          addFile(card,f.name,'/_blob/'+r.id,kind);
+          say('تم رفع '+f.name+'. اضغط حفظ ونشر لتثبيت التغييرات.');
+        }catch(e){say('تعذر رفع '+f.name+' ('+((e&&e.code)||'خطأ')+').',true)}
+      }
+    });
+    var nm=document.createElement('input');nm.type='text';nm.placeholder='اسم الرابط';nm.className='lin';nm.id='nm'+Math.random().toString(36).slice(2,7);
+    var ur=document.createElement('input');ur.type='url';ur.placeholder='https://...';ur.className='lin';ur.dir='ltr';ur.id='ur'+Math.random().toString(36).slice(2,7);
+    var ad=el('button','abtn','إضافة رابط');ad.type='button';
+    ad.addEventListener('click',function(){
+      var u=ur.value.trim();
+      if(u.indexOf('https://')!==0){say('الرابط يجب أن يبدأ بـ https://',true);return}
+      addFile(card,nm.value.trim()||u,u,'file');nm.value='';ur.value='';
+      say('أُضيف الرابط. اضغط حفظ ونشر لتثبيت التغييرات.');
+    });
+    box.appendChild(pick);box.appendChild(nm);box.appendChild(ur);box.appendChild(ad);
+    card.appendChild(box);
+  }
+
+  function tidyFill(){
+    [].forEach.call(document.querySelectorAll('.fill'),function(f){
+      if(!/[\[\]]/.test(f.textContent))f.classList.remove('fill');
+    });
+  }
+
+  function setEditing(on){
+    editing=on;
+    document.body.classList.toggle('editing',on);
+    [].forEach.call(document.querySelectorAll(EDIT),function(n){
+      if(on)n.setAttribute('contenteditable','true');else n.removeAttribute('contenteditable');
+    });
+    [].forEach.call(document.querySelectorAll('details'),function(d){if(on)d.setAttribute('open','')});
+    [].forEach.call(document.querySelectorAll('.card'),function(c){if(on)mountAttach(c)});
+    [].forEach.call(document.querySelectorAll('li.fl'),function(li){if(on)addRm(li)});
+    document.getElementById('bE').hidden=on;
+    document.getElementById('bS').hidden=!on;
+    document.getElementById('bC').hidden=!on;
+    say(on?'وضع التعديل: انقر على أي نص لتعديله، واستخدم إرفاق ملف داخل كل بطاقة.':'');
+  }
+
+  function pageHead(){
+    var out='',t=document.querySelector('title');
+    out+='<title>'+(t?t.textContent.replace(/[<&]/g,''):'ملف إنجاز مقرر تكنو 3005')+'</title>';
+    out+='<meta name="claude:viewport-fit-sides" content="cover">';
+    var lk=document.querySelector('link[href*="fonts.googleapis.com"]');if(lk)out+=lk.outerHTML;
+    [].forEach.call(document.querySelectorAll('style'),function(s){if(s.textContent.indexOf('--navy:')>-1)out+=s.outerHTML});
+    return out;
+  }
+  function pageBody(){
+    var b=document.body.cloneNode(true);
+    [].forEach.call(b.querySelectorAll('.edit-ui,link,meta,title,style'),function(n){n.remove()});
+    [].forEach.call(b.querySelectorAll('script'),function(s){if(s.id!=='app')s.remove()});
+    [].forEach.call(b.querySelectorAll('[contenteditable]'),function(n){n.removeAttribute('contenteditable')});
+    [].forEach.call(b.querySelectorAll('details'),function(d){d.removeAttribute('open')});
+    [].forEach.call(b.querySelectorAll('ul.files'),function(u){if(!u.children.length)u.remove()});
+    b.classList.remove('editing');
+    return b.innerHTML;
+  }
+
+  async function save(){
+    tidyFill();
+    var html='<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>'+RESET+'</style></head><body>'+pageHead()+pageBody()+'</body></html>';
+    var bs=document.getElementById('bS');bs.disabled=true;say('جارٍ النشر ...');
+    try{await art.publish(html);say('تم النشر.')}
+    catch(e){
+      bs.disabled=false;
+      var c=e&&e.code;
+      say(c==='conflict'?'نُشرت نسخة أحدث، سيُعاد تحميل الصفحة.':(c==='not_writer'||c==='not_granted'?'ليس لديك صلاحية التعديل على هذه الصفحة.':'تعذر النشر ('+(c||'خطأ')+'). حاول مرة أخرى.'),true);
+    }
+  }
+
+  (async function(){
+    try{
+      if(!window.claude||!claude.use)return;
+      assets=await claude.use('assets');art=await claude.use('artifact');
+    }catch(e){return}
+    if(!assets||!art)return;
+    var bar=el('div','edit-ui bar');
+    var bE=el('button','abtn main','تعديل الموقع');bE.id='bE';bE.type='button';
+    var bS=el('button','abtn main','حفظ ونشر');bS.id='bS';bS.type='button';bS.hidden=true;
+    var bC=el('button','abtn','إلغاء');bC.id='bC';bC.type='button';bC.hidden=true;
+    var st=el('span','edit-ui st','');st.id='st';
+    bE.addEventListener('click',function(){setEditing(true)});
+    bS.addEventListener('click',save);
+    bC.addEventListener('click',function(){location.reload()});
+    bar.appendChild(bE);bar.appendChild(bS);bar.appendChild(bC);bar.appendChild(st);
+    document.body.appendChild(bar);
+    document.body.classList.add('can-edit');
+    document.addEventListener('focusout',function(){if(editing)tidyFill()});
+  })();
+})();
+</script>
+
+</body></html>
